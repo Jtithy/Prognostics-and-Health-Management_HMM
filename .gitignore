@@ -1,29 +1,40 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+ENV/
 
-# Python cache files
+# Python cache
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environments
-.venv/
-venv/
-env/
-
-# Environment variables and secrets
-.env
-
-# IDE settings
-.vscode/
-
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Test and coverage files
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Python distribution/build files
+build/
+dist/
+*.egg-info/
+
+# Test / coverage files
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Build files
-build/
-dist/
-*.egg-info/
+# Environment variables / secrets
+.env
+.env.*
+
+# Logs
+*.log
