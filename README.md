@@ -1,99 +1,109 @@
-# Prognostics and Health Management - Hidden Markov Model
+# Prognostics and Health Management — Hidden Markov Model
 
-A Python-based project for **Prognostics and Health Management (PHM)** using Hidden Markov Models (HMMs). The project focuses on probabilistic state estimation, HMM parameter learning, simulation, observation-sequence analysis, and degradation-stage estimation.
+A Python-based research project applying **Hidden Markov Models (HMMs)** to state estimation, parameter learning, sequential observation analysis, and degradation-stage estimation in Prognostics and Health Management (PHM).
 
 ## Table of Contents
 
-- [Project Overview](#project-overview)
-- [Objectives](#objectives)
+- [Overview](#overview)
+- [Research Objectives](#research-objectives)
 - [Key Features](#key-features)
-- [Technologies Used](#technologies-used)
-- [Project Structure](#project-structure)
-- [Understanding the Hidden Markov Model](#understanding-the-hidden-markov-model)
-- [Core Modules](#core-modules)
-- [Dataset and Data Processing](#dataset-and-data-processing)
-- [Viterbi Testing](#viterbi-testing)
-- [Expected Outputs](#expected-outputs)
-- [Applications](#applications)
-- [Future Improvements](#future-improvements)
+- [Technologies](#technologies)
+- [Project Architecture](#project-architecture)
+- [Datasets and Data Processing](#datasets-and-data-processing)
+- [Hidden Markov Model](#hidden-markov-model)
+- [Implementation Modules](#implementation-modules)
+- [Validation and Testing](#validation-and-testing)
+- [Expected Results](#expected-results)
+- [Potential Applications](#potential-applications)
+- [Future Development](#future-development)
 - [Author](#author)
 
-## Project Overview
+## Overview
 
-Prognostics and Health Management (PHM) focuses on monitoring system conditions, identifying hidden operating or degradation states, and supporting maintenance decisions.
+Prognostics and Health Management focuses on monitoring system conditions, identifying degradation patterns, and supporting decisions about equipment health and maintenance.
 
-This project applies a **Hidden Markov Model (HMM)** to analyze sequences of discrete observations and estimate the underlying hidden states of a system.
+This project explores the use of Hidden Markov Models to represent systems whose internal states cannot be observed directly. Instead, the system's condition is inferred from observable data collected over time.
 
-An HMM is a statistical model in which the actual system state is not directly observable. Instead, the system produces observations associated with its hidden state.
+The implementation covers the principal HMM algorithms for probabilistic state estimation and parameter learning, together with simulation, discrete observation processing, Viterbi decoding, and degradation-stage estimation.
 
-The project implements the forward algorithm, backward algorithm, Baum–Welch parameter learning, state-sequence simulation, and Viterbi decoding. It also includes data-processing scripts for continuous and discrete observations and utilities for estimating degradation percentages from state probabilities.
+The repository also contains continuous temperature data, discrete observation datasets, visualization scripts, and PHM08 Prognostics Data Challenge files for research and further experimentation.
 
-## Objectives
+## Research Objectives
 
-The main objectives of this project are:
-
-1. Implement the forward algorithm to estimate hidden-state probabilities from observation sequences.
-2. Implement the backward algorithm to calculate backward probabilities.
-3. Learn HMM parameters from multiple observation sequences using the Baum–Welch algorithm.
-4. Simulate hidden states and observations using initial-state, transition, and emission probabilities.
-5. Decode the most likely hidden-state sequence using the Viterbi algorithm.
-6. Calculate state posterior probabilities for hidden-state estimation.
-7. Estimate degradation percentages from the probability distribution over ordered health states.
-8. Process and visualize continuous and discrete data for further analysis.
+- Implement the forward and backward algorithms for hidden-state probability estimation.
+- Estimate HMM parameters using the Baum–Welch Expectation-Maximization algorithm.
+- Support learning from multiple observation sequences.
+- Simulate hidden-state transitions and corresponding observations.
+- Recover the most likely hidden-state sequence using Viterbi decoding.
+- Calculate filtered and smoothed state posterior probabilities.
+- Estimate a normalized degradation-stage percentage from state probabilities.
+- Explore continuous and discrete data representations for condition-monitoring research.
 
 ## Key Features
 
-- **Forward Algorithm:** Computes normalized forward probabilities using scaling factors to reduce numerical underflow.
-- **Backward Algorithm:** Calculates backward probabilities using scaled backward recursion.
-- **Baum–Welch Parameter Learning:** Estimates HMM parameters from multiple observation sequences.
-- **HMM Simulation:** Generates synthetic observation sequences and corresponding hidden-state sequences.
-- **Viterbi Decoding:** Finds the most likely hidden-state path in the log-probability domain.
-- **State Posterior Estimation:** Calculates filtering probabilities using observations available up to each time step, or smoothed probabilities using the complete observation sequence.
-- **Degradation-Stage Estimation:** Converts state posterior probabilities into an estimated degradation percentage when states are ordered from healthy to failed.
-- **Data Visualization:** Generates graphs for continuous temperature data and discrete observation data.
-- **Algorithm Validation:** Includes a brute-force comparison test for Viterbi decoding and state-estimation tests using simulated sequences.
+- **Probabilistic State Estimation:** Forward and backward algorithms for sequential observations.
+- **Parameter Learning:** Baum–Welch learning across multiple observation sequences.
+- **State Simulation:** Generation of synthetic hidden states and observations.
+- **Viterbi Decoding:** Most likely hidden-state sequence estimation using log probabilities.
+- **Posterior Analysis:** Filtering and smoothing of hidden-state probabilities.
+- **Degradation Estimation:** A normalized state-based degradation indicator.
+- **Data Processing:** Continuous temperature data and discrete observation preparation.
+- **Visualization:** Temperature-versus-cycle and discrete-data clustering graphs.
+- **Algorithm Validation:** Exhaustive path comparison and simulated state-estimation tests.
 
-## Technologies Used
+## Technologies
 
-| Technology                 | Purpose                                           |
-| -------------------------- | ------------------------------------------------- |
-| Python                     | Main programming language                         |
-| NumPy                      | Numerical calculations and probability matrices   |
-| Matplotlib                 | Data visualization                                |
-| Regular Expressions (`re`) | Extracting numerical observations from text files |
-| `ast`                      | Parsing array representations from text data      |
-| `itertools`                | Exhaustive hidden-state path enumeration in tests |
-| Git and GitHub             | Version control and project hosting               |
+| Technology          | Purpose                                         |
+| ------------------- | ----------------------------------------------- |
+| Python              | Algorithm implementation and data processing    |
+| NumPy               | Numerical computations and probability matrices |
+| Matplotlib          | Data visualization                              |
+| scikit-learn        | K-Means clustering in discrete-data processing  |
+| Regular Expressions | Extracting numerical data from text files       |
+| `ast`               | Parsing array representations                   |
+| `itertools`         | Exhaustive state-path enumeration               |
+| Git and GitHub      | Version control and project hosting             |
 
-## Project Structure
+## Project Architecture
+
+The repository is organized into three main areas: the HMM algorithm modules, the data-processing resources, and the validation scripts.
 
 ```text
 Prognostics-and-Health-Management_HMM/
 │
 ├── Data/
+│   │
+│   ├── Challenge_Data/
+│   │   ├── Challenge Data Description 2016.pdf
+│   │   ├── final_test.txt
+│   │   ├── readme.txt
+│   │   ├── test.txt
+│   │   └── train.txt
+│   │
+│   ├── Discrete_Data/
+│   │   ├── 25_Discrete_Graph.py
+│   │   ├── 25_Discrete_Values.txt
+│   │   ├── 50_Discrete_Graph.py
+│   │   ├── 50_Discrete_Values.txt
+│   │   ├── 75_Discrete_Graph.py
+│   │   ├── 75_Discrete_Values.txt
+│   │   ├── 100_Discrete_Graph.py
+│   │   ├── 100_Discrete_Values.txt
+│   │   ├── 125_Discrete_Graph.py
+│   │   ├── 125_Discrete_Values.txt
+│   │   ├── 150_Discrete_Graph.py
+│   │   ├── 150_Discrete_Values.txt
+│   │   ├── random_25_t2_arrays.py
+│   │   ├── random_50_t2_arrays.py
+│   │   ├── random_75_t2_arrays.py
+│   │   ├── random_100_t2_arrays.py
+│   │   ├── random_125_t2_arrays.py
+│   │   └── random_150_t2_arrays.py
+│   │
 │   ├── Continuous_Data_Graph.py
 │   ├── T2_data.md
 │   ├── T2_temperature_graph.png
-│   │
-│   └── Discrete_Data/
-│       ├── 25_Discrete_Graph.py
-│       ├── 25_Discrete_Values.txt
-│       ├── 50_Discrete_Graph.py
-│       ├── 50_Discrete_Values.txt
-│       ├── 75_Discrete_Graph.py
-│       ├── 75_Discrete_Values.txt
-│       ├── 100_Discrete_Graph.py
-│       ├── 100_Discrete_Values.txt
-│       ├── 125_Discrete_Graph.py
-│       ├── 125_Discrete_Values.txt
-│       ├── 150_Discrete_Graph.py
-│       ├── 150_Discrete_Values.txt
-│       ├── random_25_t2_arrays.py
-│       ├── random_50_t2_arrays.py
-│       ├── random_75_t2_arrays.py
-│       ├── random_100_t2_arrays.py
-│       ├── random_125_t2_arrays.py
-│       └── random_150_t2_arrays.py
+│   └── Training Data.docx
 │
 ├── forward_pass.py
 ├── backward_pass.py
@@ -108,259 +118,207 @@ Prognostics-and-Health-Management_HMM/
 └── README.md
 ```
 
-_Note: The structure above documents the main project files. Keep filenames and directories consistent with the actual repository._
+_The structure above summarizes the tracked project files. Generated cache files and other environment-specific files are omitted._
 
-## Understanding the Hidden Markov Model
+## Datasets and Data Processing
 
-The HMM implementation uses three main probability parameters.
+### 1. PHM08 Prognostics Data Challenge
 
-### 1. Initial-State Probability (`pinit`)
+The `Data/Challenge_Data/` directory contains the PHM08 Prognostics Data Challenge resources:
 
-The initial-state probability vector defines the probability that the system starts in each hidden state.
+- `train.txt` — Training data.
+- `test.txt` — Test data.
+- `final_test.txt` — Final test data.
+- `readme.txt` — Dataset description and experimental background.
+- `Challenge Data Description 2016.pdf` — Additional data documentation.
 
-Example:
+The challenge dataset contains multivariate time-series observations from multiple engines. It includes operational settings and sensor measurements, with variation in initial wear and sensor noise.
 
-```python
-pinit = np.array([1.0, 0.0, 0.0])
-```
+These data provide a resource for prognostics research, including the investigation of equipment condition and remaining useful life. The current repository does not establish that these files are already integrated into the HMM parameter-learning pipeline.
 
-This configuration starts the simulated system in State 1 with probability 1.
+### 2. Continuous Temperature Data
 
-### 2. State-Transition Matrix (`A`)
+The continuous-data resources include:
 
-The transition matrix describes the probability of moving from one hidden state to another.
+- `T2_data.md` — Temperature arrays associated with multiple serials.
+- `Continuous_Data_Graph.py` — Extracts arrays and visualizes temperature against cycle number.
+- `T2_temperature_graph.png` — Saved temperature visualization.
+- `Training Data.docx` — Additional training-data documentation.
 
-Example:
+The visualization script plots temperature in degrees Rankine (°R) against cycle number for the available serials.
 
-```python
-A = np.array([
-    [0.95, 0.04, 0.01],
-    [0.00, 0.90, 0.10],
-    [0.00, 0.00, 1.00]
-])
-```
+### 3. Discrete Observation Data
 
-Each row represents the current state, and each column represents the next state.
+The `Data/Discrete_Data/` directory contains discrete observation values and associated processing scripts for dataset sizes of 25, 50, 75, 100, 125, and 150.
 
-This example models a left-to-right progression in which State 3 is absorbing: once the system enters State 3, it remains there.
+The directory includes:
 
-### 3. Emission Probability Matrix (`B`)
+- Discrete observation text files.
+- K-Means-based data-processing and visualization scripts.
+- Python files containing T2-related arrays used to prepare the discrete data.
 
-The emission matrix describes the probability of observing a particular symbol while the system occupies a given hidden state.
+These resources support the conversion and exploration of observation sequences for discrete-state HMM analysis.
 
-Example:
+## Hidden Markov Model
 
-```python
-B = np.array([
-    [0.70, 0.10, 0.10, 0.10],
-    [0.10, 0.60, 0.15, 0.15],
-    [0.05, 0.10, 0.30, 0.55]
-])
-```
+A Hidden Markov Model represents a system using hidden states, observable symbols, and probabilistic transitions.
 
-Each row corresponds to a hidden state, and each column corresponds to an observation symbol.
+The implementation uses three principal parameters.
 
-In this example, the model has three hidden states and four possible observation symbols.
+### Initial-State Probabilities — `pinit`
 
-**Note:** These matrices are illustrative parameters used in the simulation and Viterbi tests. They are not necessarily the final parameters learned from the project's data.
+Defines the probability distribution over the system's initial hidden state.
 
-## Core Modules
+### State-Transition Matrix — `A`
 
-### `forward_pass.py`
+Represents the probability of transitioning from one hidden state to another.
 
-Implements the forward algorithm to calculate normalized forward probabilities for an observation sequence. It can also return scaling factors for likelihood calculations and backward-pass computations.
+### Emission Probability Matrix — `B`
 
-### `backward_pass.py`
+Represents the probability of observing a particular discrete symbol given a hidden state.
 
-Implements the backward algorithm to calculate backward probabilities for an observation sequence. It supports scaled backward recursion when forward-pass scaling factors are provided.
+The project uses 1-based labels for discrete observation symbols and decoded hidden states.
 
-### `em_param_learning.py`
+For illustrative degradation models, hidden states may be ordered from healthy to degraded or failed. Such an interpretation requires the state ordering to be justified by the model and data.
 
-Implements Baum–Welch parameter learning using the Expectation-Maximization (EM) algorithm.
+## Implementation Modules
 
-The implementation supports multiple observation sequences and pools expected transition and emission counts across sequences during parameter updates.
+### Forward and Backward Algorithms
 
-The learned parameters include:
+**`forward_pass.py`**
 
-- `pinit`: Initial-state probabilities.
-- `A`: State-transition probabilities.
-- `B`: Observation-emission probabilities.
-- `history`: Log-likelihood history recorded during parameter-learning iterations.
+Calculates normalized forward probabilities for an observation sequence. It supports scaling factors for numerically stable calculations and likelihood estimation.
 
-### `Learning_Params_Multi-Observ.py`
+**`backward_pass.py`**
 
-Performs HMM parameter learning using discrete observations stored in the project's data directory.
+Calculates backward probabilities and supports scaled backward recursion using forward-pass scaling factors.
 
-The script includes data loading, observation-sequence preparation, initialization of HMM parameters, Baum–Welch training, and evaluation of initial and learned log-likelihoods.
+Together, these algorithms support hidden-state posterior calculations and HMM parameter learning.
 
-It also displays the learned initial-state, transition, and emission probabilities.
+### Parameter Learning
 
-### `simulation.py`
+**`em_param_learning.py`**
 
-Generates simulated hidden states and corresponding observations using the HMM probability parameters.
+Implements the Baum–Welch Expectation-Maximization algorithm for learning HMM parameters from multiple observation sequences.
 
-The simulation produces:
+The implementation pools expected transition and emission counts across the sequences during parameter updates.
 
-- `Y`: Simulated observation sequence.
-- `X`: Corresponding hidden-state sequence.
+It estimates:
 
-The known hidden states make it possible to evaluate state-estimation algorithms using simulated data.
+- Initial-state probabilities.
+- State-transition probabilities.
+- Observation-emission probabilities.
+- Log-likelihood history across learning iterations.
 
-### `viterbi.py`
+**`Learning_Params_Multi-Observ.py`**
 
-Implements the Viterbi algorithm to find the most likely hidden-state sequence for a given observation sequence.
+Prepares discrete observation sequences and applies the parameter-learning implementation to the project's discrete data.
 
-The function returns:
+It initializes the model parameters, evaluates log-likelihoods, and reports the learned probability distributions.
 
-- `path`: Most likely hidden-state sequence, using 1-based state labels.
-- `log_prob`: Log-probability of the most likely joint observation and state sequence.
+### Simulation
 
-The implementation operates in the log domain to reduce numerical underflow and handles zero probabilities.
+**`simulation.py`**
 
-The module also includes two supporting functions.
+Generates synthetic hidden-state and observation sequences using the HMM parameters.
 
-**`state_posteriors()`**
+The resulting observation sequence (`Y`) and corresponding hidden-state sequence (`X`) can be used to investigate algorithm behavior when the true simulated states are known.
 
-Calculates the posterior probability of each hidden state at each time step. It supports filtering based on observations available up to the current time and smoothing using the complete observation sequence.
+### Viterbi Decoding and State Estimation
 
-**`stage_percent()`**
+**`viterbi.py`**
 
-Converts state posterior probabilities into an estimated degradation percentage, assuming states are ordered from healthy (State 1) to failed (State N).
+Implements Viterbi decoding to recover the most likely hidden-state sequence from discrete observations.
 
-For a three-state model, the assumed normalized interpretation is:
+The algorithm operates in the log domain to reduce numerical underflow and handles zero-probability transitions and emissions.
 
-- State 1: 0% degradation.
-- State 2: 50% degradation.
-- State 3: 100% degradation.
+The module also provides:
 
-These percentages represent a normalized state-based indicator, not a direct measurement of physical damage.
+- **`state_posteriors()`** — Calculates filtering or smoothed hidden-state posterior probabilities.
+- **`stage_percent()`** — Estimates a normalized degradation percentage from state posterior probabilities when states are ordered from healthy to failed.
 
-### `test_viterbi.py`
+For a three-state model, the assumed normalized scale assigns 0% to State 1, 50% to State 2, and 100% to State 3. This is a state-based indicator, not a direct physical measurement of damage.
 
-Provides sanity checks for Viterbi decoding and posterior-based state estimation.
+### State Display
 
-The test script:
-
-1. Generates a short simulated observation sequence.
-2. Enumerates possible hidden-state sequences for the short sequence.
-3. Compares the Viterbi result with the highest-probability path found by exhaustive enumeration.
-4. Generates a longer simulated sequence.
-5. Compares Viterbi and posterior-argmax estimates against the known simulated hidden states.
-6. Reports state-estimation accuracy and true versus estimated degradation percentages at selected time steps.
-
-### `print_states.py`
+**`print_states.py`**
 
 Provides a utility for printing hidden-state labels in a compact format.
 
-### Data Visualization Scripts
+## Validation and Testing
 
-The `Data/` directory contains data-processing and visualization resources.
+**`test_viterbi.py`** validates the Viterbi implementation and evaluates state estimation using simulated data.
 
-- `Continuous_Data_Graph.py`: Processes temperature observations and plots temperature against cycle number.
-- `Discrete_Data/`: Contains scripts and text files associated with discrete observation data for different dataset sizes.
-- `T2_temperature_graph.png`: A saved temperature graph.
-- `random_*_t2_arrays.py`: Python files containing T2-related arrays.
+The test includes two main checks.
 
-The data-processing and visualization scripts support exploratory analysis of continuous and discrete observations.
+### Exhaustive Path Comparison
 
-## Dataset and Data Processing
+A short observation sequence is generated, and every possible hidden-state path is evaluated. The highest-probability path is compared with the path returned by Viterbi decoding.
 
-The project contains continuous and discrete data resources.
+This verifies the implementation against an exhaustive reference for the selected short sequence.
 
-### Continuous Data
+### Simulated State Estimation
 
-The `T2_data.md` file stores arrays of temperature observations. The continuous-data visualization script extracts these arrays and plots their values against cycle numbers.
+A longer sequence is generated with known hidden states. The test compares the true states with:
 
-The graph uses temperature in degrees Rankine (°R), as indicated by the script's axis labels.
+- Viterbi-decoded states.
+- Posterior-argmax state estimates.
 
-### Discrete Data
+It also reports true and estimated degradation percentages at selected time steps.
 
-The `Discrete_Data/` directory contains observation-value text files and related visualization scripts for multiple dataset sizes.
+Results depend on the model parameters and generated sequence. Simulation-based accuracy does not, by itself, establish real-world prognostic performance.
 
-The parameter-learning script uses discrete observations to estimate HMM parameters.
+## Expected Results
 
-The HMM algorithms use **1-based discrete observation symbols**. For example, a model with four possible observation symbols labels them 1, 2, 3, and 4.
+The project supports the following outputs:
 
-The source, preprocessing, and physical interpretation of the data should be considered when evaluating the model's results.
+- Forward and backward probability matrices.
+- Learned initial-state, transition, and emission probabilities.
+- Log-likelihood values from parameter learning.
+- Simulated observation and hidden-state sequences.
+- Most likely hidden-state paths.
+- Filtering and smoothing posterior probabilities.
+- State-estimation accuracy on simulated data.
+- Normalized degradation-stage estimates.
+- Continuous temperature and discrete observation visualizations.
 
-## Viterbi Testing
+## Potential Applications
 
-The Viterbi tests use a simulated HMM with three hidden states and four observation symbols.
+The implemented methods may support research and experimentation in:
 
-### Test 1: Exhaustive Path Comparison
-
-For a short sequence, the test enumerates every possible hidden-state path and calculates its joint probability with the observations.
-
-The highest-probability path is compared with the path returned by the Viterbi algorithm.
-
-The expected result is a matching path, with a log-probability difference of zero or very close to zero, subject to floating-point precision.
-
-### Test 2: Simulated State Estimation
-
-A longer observation sequence is generated together with its true hidden states.
-
-The test evaluates:
-
-- Viterbi path accuracy.
-- Posterior-argmax state accuracy.
-- True simulated degradation percentages.
-- Estimated degradation percentages.
-
-The accuracy values depend on the simulated sequence and selected HMM parameters. They are not fixed benchmark results.
-
-## Expected Outputs
-
-The project produces several types of analytical results:
-
-- Learned initial-state probabilities.
-- Learned state-transition matrices.
-- Learned observation-emission matrices.
-- Log-likelihood values during parameter learning.
-- Viterbi-decoded hidden-state sequences.
-- Posterior state probabilities.
-- State-estimation accuracy measurements.
-- True and estimated degradation percentages.
-- Continuous temperature graphs.
-- Discrete observation graphs.
-
-## Applications
-
-The techniques implemented in this project can support research and experimentation in:
-
+- Sequential data analysis.
 - Hidden-state estimation.
-- Sequential observation analysis.
 - Condition-monitoring research.
 - Degradation-state modeling.
-- Simulated health-state tracking.
-- Probabilistic state-transition analysis.
+- Probabilistic transition analysis.
+- Simulation-based algorithm evaluation.
 - Exploratory prognostics and maintenance research.
 
-The project is an analytical implementation and does not, by itself, establish validated real-world failure predictions or remaining useful life (RUL) estimates.
+The current implementation should be considered an analytical research project rather than a validated real-world failure prediction or remaining useful life (RUL) system.
 
-## Future Improvements
+## Future Development
 
-Potential extensions include:
+Potential improvements include:
 
+- [ ] Integrate the PHM08 challenge data into a documented HMM analysis pipeline.
 - [ ] Visualize Viterbi-decoded states over time.
-- [ ] Plot true and estimated degradation stages on the same graph.
-- [ ] Compare filtering, smoothing, and Viterbi state estimates.
-- [ ] Evaluate parameter learning on multiple independent datasets.
-- [ ] Add automated tests for forward and backward algorithms.
-- [ ] Improve data loading and observation-sequence configuration.
-- [ ] Add model evaluation metrics and reproducible experiment reports.
-- [ ] Investigate remaining useful life estimation using an appropriate validated methodology.
-- [ ] Document the source, preprocessing, and physical interpretation of each dataset.
+- [ ] Compare true and estimated degradation-stage trajectories.
+- [ ] Compare filtering, smoothing, and Viterbi estimates.
+- [ ] Expand automated tests for the forward, backward, and parameter-learning algorithms.
+- [ ] Evaluate the model on independent datasets.
+- [ ] Document data provenance, preprocessing, and state interpretation.
+- [ ] Investigate remaining useful life estimation using an appropriate evaluation methodology.
+- [ ] Produce reproducible experiment reports and model evaluation metrics.
 
 ## Author
 
 **Jeb-Un-Nesa Tithy**
 
-Software Engineering Student
-
+Software Engineering Student  
 Dhaka, Bangladesh
 
 GitHub: [@Jtithy](https://github.com/Jtithy)
 
 ## License
 
-No license has been specified for this project. A `LICENSE` file can be added if the project is to be distributed under a particular open-source license.
+No license has been specified for this repository. A `LICENSE` file should be added if the project is to be distributed under a particular open-source license.
