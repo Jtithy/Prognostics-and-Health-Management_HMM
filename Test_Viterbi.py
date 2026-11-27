@@ -7,8 +7,15 @@ from simulation import simulation
 np.set_printoptions(suppress=True, precision=3)
 
 pinit = np.array([1., 0., 0.])
-A = np.array([[.95, .04, .01], [0., .90, .10], [0., 0., 1.]])
-B = np.array([[.70, .10, .10, .10], [.10, .60, .15, .15], [.05, .10, .30, .55]])
+A = np.array([[0.9303, 0.0444, 0.0253],
+                [0.    , 0.6289, 0.3711],
+                [0.    , 0.    , 1.    ]])
+B = np.array([[0.3489, 0.135, 0.3543, 0.1617],
+                [0.7019, 0.1779, 0.026, 0.0942],
+                [0.4053, 0.1492, 0.2981, 0.1475]])
+
+A = A / A.sum(axis=1, keepdims=True)
+B = B / B.sum(axis=1, keepdims=True)
 
 # 1. Brute force: Viterbi must equal the best of all N^L paths (short sequence)
 np.random.seed(0)
