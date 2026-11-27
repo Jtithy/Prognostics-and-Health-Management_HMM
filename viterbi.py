@@ -7,16 +7,7 @@ from forward_pass import forward_pass
 
 
 def viterbi(Y, pinit, A, B):
-    """
-    Most likely state sequence for observations Y (1-based symbols).
-
-    Returns
-    -------
-    path     : (L,) int array of 1-based states (compatible with print_states)
-    log_prob : log P(Y, best path)
-    Works in the log domain, so long sequences do not underflow and
-    zero entries in pinit/A/B are handled (log 0 = -inf).
-    """
+    
     Y = np.asarray(Y, dtype=int).ravel()
     pinit = np.asarray(pinit, dtype=float).ravel()
     A = np.asarray(A, dtype=float)
@@ -68,11 +59,7 @@ def state_posteriors(Y, pinit, A, B, smoothed=True):
 
 
 def stage_percent(gamma):
-    """
-    Degradation percentage per time step from state posteriors, assuming the
-    states are ordered healthy (state 1) -> failed (state N):
-        0 % = certainly in state 1, 100 % = certainly in state N.
-    """
+    
     N = gamma.shape[0]
     expected_state = (np.arange(1, N + 1)[:, None] * gamma).sum(axis=0)
     return (expected_state - 1) / (N - 1) * 100.0
