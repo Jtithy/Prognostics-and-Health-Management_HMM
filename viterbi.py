@@ -1,5 +1,4 @@
 # Viterbi decoding and stage estimation for a discrete-observation HMM.
-# Conventions match the rest of the project: states and symbols are 1-based.
 
 import numpy as np
 
